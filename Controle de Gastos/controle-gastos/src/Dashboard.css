@@ -1,0 +1,569 @@
+/* Variáveis do Tema Claro (Padrão) */
+:root {
+  --bg-main: #f4f7f6;
+  --bg-panel: #ffffff;
+  --bg-sidebar: #1e293b;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --text-sidebar: #ffffff;
+  --border-color: #e2e8f0;
+  --btn-hover-sidebar: #334155;
+}
+
+/* Variáveis do Tema Escuro */
+[data-theme='dark'] {
+  --bg-main: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-sidebar: #020617;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-sidebar: #f8fafc;
+  --border-color: #334155;
+  --btn-hover-sidebar: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Melhorada para Menu */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  display: flex;
+  flex-direction: column;
+  
+  /* Mantém fixo no Desktop */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem 1rem;
+}
+
+.sidebar h2 { font-size: 1.2rem; }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text-sidebar);
+  border: none;
+  padding: 1rem;
+  text-align: left;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover { background-color: var(--btn-hover-sidebar); }
+.nav-btn.active { background-color: #3b82f6; font-weight: bold; }
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+/* Cards e Painéis adaptados para variáveis */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--bg-panel);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-top: 4px solid transparent;
+  transition: background-color 0.3s;
+}
+
+.card h3 { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500; }
+.card p { font-size: 1.8rem; font-weight: 700; }
+
+.text-green { color: #10B981; }
+.text-red { color: #EF4444; }
+.border-green { border-top-color: #10B981; }
+.border-red { border-top-color: #EF4444; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: var(--bg-panel);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: background-color 0.3s;
+}
+
+.panel h2 {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.input-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.input-row { display: flex; gap: 1rem; }
+.input-row .input-group { flex: 1; }
+
+label { font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--text-muted); font-weight: 500; }
+
+input, select {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  outline: none;
+}
+
+input:focus, select:focus { border-color: #3b82f6; }
+
+.btn-submit {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover { background-color: #2563eb; }
+
+/* Lista */
+.transaction-list { list-style: none; max-height: 300px; overflow-y: auto; }
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.item-desc { font-weight: 500; color: var(--text-main); }
+.item-amount { font-size: 0.9rem; font-weight: 600; }
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.btn-delete:hover { color: #EF4444; }
+
+/* Configurações e Switch Button */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.setting-item h3 { color: var(--text-main); margin-bottom: 0.3rem; }
+.setting-item p { color: var(--text-muted); font-size: 0.9rem; }
+
+.divider { border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0; }
+
+.btn-outline {
+  padding: 0.6rem 1rem;
+  border: 2px solid #3b82f6;
+  background: transparent;
+  color: #3b82f6;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-danger {
+  padding: 0.6rem 1rem;
+  border: none;
+  background: #EF4444;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Switch (Botão de Toggle estilo iOS) */
+.switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; transition: .4s;
+}
+.slider:before {
+  position: absolute; content: ""; height: 20px; width: 20px;
+  left: 4px; bottom: 4px; background-color: white; transition: .4s;
+}
+input:checked + .slider { background-color: #3b82f6; }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+@media (max-width: 992px) { .dashboard-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .app-container { 
+    flex-direction: column; 
+    padding-bottom: 0; /* Tira aquele espaço que tínhamos deixado pro rodapé */
+  }
+  
+  .sidebar { 
+    width: 100%; 
+    height: auto;
+    position: relative; /* Volta para o topo da tela, rolando normalmente */
+  }
+  
+  .sidebar-header {
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  .sidebar-nav { 
+    flex-direction: row; 
+    justify-content: space-around; 
+    padding: 0.5rem;
+    /* Permite rolar os botões para o lado se a tela for muito pequena */
+    overflow-x: auto; 
+    gap: 10px;
+  }
+  
+  .nav-btn { 
+    padding: 0.5rem 1rem; 
+    font-size: 0.9rem; 
+    white-space: nowrap; /* Não deixa o texto do botão quebrar em duas linhas */
+  }
+}
+
+.month-selector {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Tabela de Histórico */
+.history-table-container {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.history-table th, .history-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.history-table th {
+  background-color: var(--bg-main);
+  font-weight: 600;
+}
+
+.history-table tr:hover {
+  background-color: var(--bg-main);
+}
+
+/* Efeito Premium nas imagens do Histórico e Presets */
+.transaction-item img {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* Sombreado leve */
+  background-color: #ffffff !important; /* Fundo branco pra destacar a logo */
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease;
+}
+
+/* Efeito de pular a imagem quando passar o mouse por cima */
+.transaction-item:hover img {
+  transform: scale(1.1);
+}
+
+/* No seu Dashboard.css */
+.proportion-panel {
+  position: relative; /* Importante para o absolute funcionar */
+}
+
+.proportion-illustration {
+  position: absolute;
+  top: 50%; /* Centraliza verticalmente */
+  left: 50%; /* Centraliza horizontalmente */
+  transform: translate(-50%, -50%); /* Ajuste fino de centralização */
+  width: 140px; /* Ajuste o tamanho para caber no buraco do donut */
+  opacity: 0.8; /* Deixa um pouco mais suave */
+  z-index: 0; /* Garante que fique atrás dos tooltips do gráfico */
+}
+
+.preset-select { 
+  background-color: #587783; /* Fundo azul clarinho */
+  color: #f1f1f1;            /* Texto azul escuro */
+  border-color: #bae6fd; 
+  font-weight: bold; 
+  transition: all 0.3s ease; /* Faz a cor mudar de forma suave */
+}
+
+/* 2. MODO ESCURO (Quando o botão estiver ligado) */
+[data-theme="dark"] .preset-select { 
+  background-color: #44598a; /* Fundo azul bem escuro (quase preto) */
+  color: #cdd1d3;            /* Texto azul claro brilhante para dar contraste */
+  border-color: #1e293b;     /* Borda escura */
+}
+
+/* Usando a classe exata para garantir a mudança */
+select.preset-select { 
+  background-color: #d7eaffbd !important; /* Azul bem clarinho e suave */
+  color: #0369a1 !important;            /* Texto azul escuro */
+  border: 1px solid #c2e5f8 !important; /* Borda fininha */
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Quando você clica no campo */
+select.preset-select:focus {
+  border-color: #3b82f6;
+  background-color: #ffffff !important; /* Fica branco total ao focar */
+}
+
+/* Ajuste para o Modo Escuro */
+[data-theme="dark"] select.preset-select {
+  background-color: #13233b !important; /* Fundo escuro pro Dark Mode */
+  color: #bae6fd !important;
+  border-color: #334155 !important;
+}
+/* --- ESTILO DAS RAMIFICAÇÕES EM SVG --- */
+/* --- ESTILO DAS RAMIFICAÇÕES DENSAS COM TERRA --- */
+.watermark-tree {
+  position: absolute;
+  left: 235px;      /* Alinhado logo após o menu lateral escuro */
+  bottom: 0;        /* GARANTE QUE O TRONCO E A TERRA COMEÇAM NO RODAPÉ */
+  width: 330px;     /* Largura para os galhos se espalharem */
+  height: 119.5vh;     /* Ocupa quase toda a altura da tela */
+  pointer-events: none; /* Mouse ignora a imagem */
+  z-index: 0;       /* Fica no fundo */
+  opacity: 0.25;    /* Ajuste de opacidade sutil (textura de fundo) */
+  transition: all 0.8s ease-in-out; /* Transição suave quando os galhos nascem */
+}
+
+/* Transição de cor e opacidade sutil para os galhos */
+.watermark-tree path {
+  transition: stroke 0.5s ease;
+}
+
+/* Garante que o conteúdo principal fique POR CIMA das ramificações */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes growBranch {
+  from { 
+    opacity: 0; 
+    stroke-dasharray: 200; 
+    stroke-dashoffset: 200; 
+  }
+  to { 
+    opacity: 1; 
+    stroke-dashoffset: 0; 
+  }
+}
+
+/* Brilho e feixes da estrela */
+.star-victory {
+  transform-origin: 125px 15px;
+  animation: starAppear 1s ease-out forwards;
+  opacity: 1 !important; /* Ignora o 0.3 do container pai */
+}
+.star-victory path {
+  fill: #FFFFFF !important; /* Garante que o centro seja branco puro */
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9)); /* Brilho dourado intenso */
+}
+
+.ray {
+  stroke-dasharray: 20;
+  animation: rayPulse 2s infinite ease-in-out;
+  opacity: 1 !important;
+}
+
+@keyframes rayPulse {
+  0% { opacity: 0.3; stroke-width: 0.5; }
+  50% { opacity: 1; stroke-width: 1.2; }
+  100% { opacity: 0.3; stroke-width: 0.5; }
+}
+
+@keyframes starAppear {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Container fixo no topo do site (canto superior direito) */
+.luzes-container {
+  position: fixed;
+  top: 10px; /* Alinhado ao topo */
+  left: 315px; /* Alinhado ao canto superior direito */
+  cursor: pointer;
+  z-index: 1000; /* Garante que fique sobre tudo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease-out; /* Transição para puxada */
+}
+
+/* 1. LÂMPADA INVERTIDA (Estilo) */
+.lamp-svg {
+  width: 100px;
+  height: 75px;
+  transform: rotate(0deg); /* Faz a lâmpada ficar "ao contrário" */
+  transition: filter 0.3s ease;
+}
+
+/* Estilo para quando a lâmpada está "acesa" no Dark Mode */
+.lamp-svg.dark-lamp {
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)); /* Aura dourada */
+}
+
+/* 2. CORDINHA (Estilo) */
+.pull-cord-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -100px; /* Ajuste para prender na base da lâmpada */
+  margin-left: 50px;
+}
+
+.cord {
+  width: 3px;
+  height: 90px; /* Altura da cordinha */
+  background-color: #a1836c; /* Cor de cordinha natural */
+  border-radius: 2px;
+}
+
+.cord-tassel {
+  width: 10px;
+  height: 25px;
+  background: linear-gradient(180deg, #a1836c 60%, #8c7058 100%); /* Detalhe do tassel */
+  border-radius: 5px;
+  margin-top: -5px;
+}
+
+/* 3. ANIMAÇÃO DE PUXADA (Quando clicado) */
+.luzes-container.pulling {
+  transform: translateY(15px); /* Efeito de cordinha puxada */
+}
+
+/* Container que engloba tudo (corda + lâmpada) */
+.lamp-hanger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* O ponto de rotação DEVE ser o topo da corda (teto do site) */
+  transform-origin: top center; 
+  transition: transform 0.3s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+/* EFEITO DE ESTICAR (Puxando) */
+.lamp-control.pulling .lamp-hanger {
+  /* scaleY(1.2) dá a impressão que a corda esticou fisicamente */
+  transform: translateY(40px) scaleY(1.2); 
+}
+
+/* EFEITO DE BALANÇO (Soltando) */
+.lamp-control.swinging .lamp-hanger {
+  animation: lampSwing 2.5s ease-out;
+}
+
+@keyframes lampSwing {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(18deg); }
+  30% { transform: rotate(-14deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Deixando a lâmpada BEM MAIOR como você pediu */
+.lamp-svg {
+  width: 100px; /* Aumentado */
+  height: 120px; /* Aumentado */
+  transform: rotate(180deg);
+  margin-bottom: -15px; /* Sobrepõe levemente a corda para parecer presa */
+}
+
+.cord-line {
+  width: 4px;
+  height: 150px; /* Corda mais longa e visível */
+  background: #a1836c;
+  border-radius: 2px;
+}
+
+.header h1 {
+  display: flex;
+  align-items: center; /* Centraliza verticalmente o texto e a imagem */
+  justify-content: center; /* Centraliza o conjunto no topo da página */
+  gap: 10px; /* Espaço entre o texto e o ícone */
+  font-size: 2rem; /* Tamanho do seu título */
+}
+
+.header-icon {
+  width: 40px; /* Ajuste o tamanho para combinar com a altura do texto */
+  height: auto;
+  object-fit: contain;
+}

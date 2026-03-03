@@ -1,0 +1,166 @@
+.mobile-app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* --- TOPO FIXO (Acompanha o scroll na vertical, rola na horizontal) --- */
+.mobile-top-nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.m-nav-title {
+  color: var(--text-sidebar);
+  font-size: 1.1rem;
+  margin: 0;
+  margin-right: 15px;
+}
+
+.m-nav-buttons {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; /* Rolagem lateral se precisar */
+}
+
+.m-nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-sidebar);
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.m-nav-btn.active { background-color: #3b82f6; }
+
+/* --- CONTEÚDO --- */
+.mobile-main-content {
+  padding: 1rem;
+  flex: 1;
+}
+
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.mobile-header h1 { font-size: 1.5rem; }
+
+/* Scroll horizontal pros cartões de resumo */
+.mobile-cards-scroll {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 1rem;
+}
+
+.m-card {
+  min-width: 110px;
+  background: var(--bg-panel);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.m-card h3 { font-size: 0.85rem; color: var(--text-muted); }
+.m-card p { font-size: 1.0rem; font-weight: bold; margin-top: 5px; }
+
+/* Painéis padronizados 100% da tela */
+.m-panel {
+  background: var(--bg-panel);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.m-panel h2 { font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+
+.p-0 { padding: 0; overflow: hidden; } /* Para colar a tabela nas bordas */
+
+/* Formulários fáceis de tocar */
+.mobile-form { display: flex; flex-direction: column; gap: 10px; }
+.m-input-row { display: flex; gap: 10px; }
+.flex-1 { flex: 1; }
+
+.mobile-input {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 1rem; /* Importante para o iOS não dar zoom automático */
+}
+
+.preset-select { 
+  background-color: #e0f2fe; /* Fundo azul clarinho */
+  color: #0369a1;            /* Texto azul escuro */
+  border-color: #bae6fd; 
+  font-weight: bold; 
+  transition: all 0.3s ease; /* Faz a cor mudar de forma suave */
+}
+
+/* 2. MODO ESCURO (Quando o botão estiver ligado) */
+[data-theme="dark"] .preset-select { 
+  background-color: #14223f; /* Fundo azul bem escuro (quase preto) */
+  color: #d0f1ff;            /* Texto azul claro brilhante para dar contraste */
+  border-color: #1e293b;     /* Borda escura */
+}
+
+.mobile-preview-icon { width: 40px; height: 40px; border-radius: 8px; object-fit: contain; }
+
+.m-btn-submit {
+  padding: 1rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+/* Lista de Transações super enxuta */
+.m-transaction-list { list-style: none; padding: 0; margin: 0; }
+.m-transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.m-item-left, .m-item-right { display: flex; align-items: center; gap: 10px; }
+.m-item-desc { font-weight: 500; font-size: 0.95rem; }
+.m-item-amount { font-weight: bold; font-size: 0.9rem; }
+
+.m-item-icon, .m-item-icon-placeholder {
+  width: 35px; height: 35px; border-radius: 50%; object-fit: contain;
+  background: #f1f5f9; padding: 4px; border: 1px solid var(--border-color);
+}
+.m-item-icon-placeholder { display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+.m-btn-delete { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; padding: 5px; }
+
+/* Tabela Histórico */
+.m-table { width: 100%; border-collapse: collapse; text-align: left; }
+.m-table th, .m-table td { padding: 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; }
+.m-table th { background: var(--bg-main); }
+
+/* Ajustes */
+.m-setting-row { display: flex; justify-content: space-between; align-items: center; font-weight: 500; }
